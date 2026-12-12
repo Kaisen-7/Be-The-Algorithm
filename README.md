@@ -2,6 +2,8 @@
 
 Game simulasi sistem rekomendasi media sosial berbasis **Next.js (App Router), TypeScript, Tailwind CSS, dan Framer Motion**.
 
+**Main sekarang:** [be-the-algorithm.vercel.app](https://be-the-algorithm.vercel.app)
+
 Pemain berperan sebagai algoritma pengumpan konten yang harus menjaga satu pengguna virtual tetap *scrolling* dari pukul **21:00** hingga pagi demi mencetak **Ad Revenue**, tanpa membuatnya bosan (`dopamine <= 0`), emosi lalu *uninstall* (`rage >= 100`), atau ketiduran (`sleepiness >= 100`).
 
 ## Fitur Utama
