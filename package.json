@@ -24,5 +24,9 @@
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "description": "Jadilah Algoritma (Be The Algorithm) \u2014 game simulasi sistem rekomendasi media sosial berbasis Next.js.",
+  "engines": {
+    "node": ">=20.9"
   }
 }

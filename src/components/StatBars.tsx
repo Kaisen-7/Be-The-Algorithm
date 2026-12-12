@@ -76,7 +76,7 @@ export function StatBars({ dopamine, rage, sleepiness, timeMinutes }: StatBarsPr
         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
           Telemetri Psikologis Pengguna
         </h2>
-        <span className="font-mono text-[11px] text-slate-500">Tick: 1 detik = 2 mnt</span>
+        <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">Tick: 1 detik = 2 mnt</span>
       </div>
 
       <div className="space-y-3.5">
@@ -95,7 +95,7 @@ export function StatBars({ dopamine, rage, sleepiness, timeMinutes }: StatBarsPr
               </div>
 
               <div className="flex items-center gap-2.5 font-mono">
-                <span className="text-[11px] text-slate-500">{bar.rateLabel}</span>
+                <span className="hidden text-[11px] text-slate-500 min-[420px]:inline">{bar.rateLabel}</span>
                 <span className={`text-sm font-bold ${bar.textClass}`}>
                   {Math.round(bar.value)}
                   <span className="text-xs text-slate-500">/100</span>
@@ -103,7 +103,14 @@ export function StatBars({ dopamine, rage, sleepiness, timeMinutes }: StatBarsPr
               </div>
             </div>
 
-            <div className="h-3 w-full overflow-hidden rounded-full border border-slate-800 bg-slate-950 p-0.5">
+            <div
+              role="progressbar"
+              aria-label={bar.label}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(bar.value)}
+              className="h-3 w-full overflow-hidden rounded-full border border-slate-800 bg-slate-950 p-0.5"
+            >
               <div
                 className={`h-full rounded-full transition-all duration-300 ${bar.fillClass} ${
                   bar.danger ? 'animate-pulse' : ''

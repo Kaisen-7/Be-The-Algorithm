@@ -277,6 +277,7 @@ export function useAlgorithmGame() {
   );
   const [highScore, setHighScore] = useState<HighScoreRecord>(INITIAL_HIGH_SCORE);
   const [isNewHighScore, setIsNewHighScore] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   const prevStatusRef = useRef(state.status);
   const prevRevenueEventIdRef = useRef<number>(0);
@@ -291,15 +292,26 @@ export function useAlgorithmGame() {
     return () => window.cancelAnimationFrame(frameId);
   }, []);
 
-  // Game loop: 1 detik dunia nyata = 2 menit waktu game + passive decay
+  // Game loop: 1 detik dunia nyata = 2 menit waktu game + passive decay.
+  // Berhenti saat jeda (pause) agar pemain bisa membaca kartu / berpindah tab.
   useEffect(() => {
-    if (state.status !== 'playing') return undefined;
+    if (state.status !== 'playing' || isPaused) return undefined;
 
     const timer = window.setInterval(() => {
       dispatch({ type: 'TICK' });
     }, 1000);
 
     return () => window.clearInterval(timer);
+  }, [state.status, isPaused]);
+
+  // Jeda otomatis saat tab disembunyikan supaya sesi tidak habis di latar belakang
+  useEffect(() => {
+    if (state.status !== 'playing') return undefined;
+    const onVisibility = () => {
+      if (document.hidden) setIsPaused(true);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [state.status]);
 
   // Simpan High Score otomatis saat Game Over dan mainkan SFX Game Over
@@ -385,21 +397,28 @@ export function useAlgorithmGame() {
     if (state.soundEnabled) {
       playCardPush();
     }
+    setIsPaused(false);
     dispatch({ type: 'START' });
   }, [state.soundEnabled]);
 
   const playCard = useCallback(
     (cardId: string) => {
-      if (state.status !== 'playing') return;
+      if (state.status !== 'playing' || isPaused) return;
       if (state.soundEnabled) {
         playCardPush();
       }
       dispatch({ type: 'PLAY_CARD', cardId });
     },
-    [state.status, state.soundEnabled],
+    [state.status, state.soundEnabled, isPaused],
   );
 
+  const togglePause = useCallback(() => {
+    if (state.status !== 'playing') return;
+    setIsPaused((prev) => !prev);
+  }, [state.status]);
+
   const resetGame = useCallback(() => {
+    setIsPaused(false);
     dispatch({ type: 'RESET' });
   }, []);
 
@@ -411,8 +430,10 @@ export function useAlgorithmGame() {
     state,
     highScore,
     isNewHighScore,
+    isPaused,
     startGame,
     playCard,
+    togglePause,
     resetGame,
     toggleSound,
   };

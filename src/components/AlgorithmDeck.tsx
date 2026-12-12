@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, DollarSign, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowRight, DollarSign, Sparkles } from 'lucide-react';
 import { CATEGORY_META } from '@/data/cards';
 import type { CardCategory, ContentCard } from '@/types/game';
 
@@ -10,6 +10,9 @@ interface AlgorithmDeckProps {
   disabled: boolean;
   streakCategory: CardCategory | null;
   streakCount: number;
+  dopamine: number;
+  rage: number;
+  sleepiness: number;
   onPlayCard: (cardId: string) => void;
 }
 
@@ -44,6 +47,9 @@ export function AlgorithmDeck({
   disabled,
   streakCategory,
   streakCount,
+  dopamine,
+  rage,
+  sleepiness,
   onPlayCard,
 }: AlgorithmDeckProps) {
   return (
@@ -52,7 +58,7 @@ export function AlgorithmDeck({
         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
           Antrean Rekomendasi (4 Kartu Aktif)
         </h2>
-        <span className="font-mono text-[11px] text-slate-500">Shortcut: tombol [1]–[4]</span>
+        <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">Shortcut: tombol [1]–[4] • [P] jeda</span>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -62,12 +68,21 @@ export function AlgorithmDeck({
             const willTriggerRabbitHole =
               streakCategory === card.category && streakCount >= 2;
             const projectedRevenue = willTriggerRabbitHole ? card.revenue * 2 : card.revenue;
+            // Proyeksi status setelah kartu didorong (termasuk pengali Rabbit Hole)
+            const statMultiplier = willTriggerRabbitHole ? 1.5 : 1;
+            const nextDopamine = dopamine + card.dopamineDelta * statMultiplier;
+            const nextRage = rage + card.rageDelta * statMultiplier;
+            const nextSleepiness = sleepiness + card.sleepinessDelta * statMultiplier;
+            const isFatal = nextDopamine <= 0 || nextRage >= 100 || nextSleepiness >= 100;
+            const isRisky =
+              !isFatal && (nextDopamine <= 15 || nextRage >= 85 || nextSleepiness >= 85);
 
             return (
               <motion.button
                 key={`${index}-${card.id}`}
                 type="button"
                 disabled={disabled}
+                aria-label={`Push kartu ${index + 1}: ${card.title}, kategori ${meta.label}, revenue $${projectedRevenue}, dopamin ${card.dopamineDelta >= 0 ? '+' : ''}${card.dopamineDelta}, emosi ${card.rageDelta >= 0 ? '+' : ''}${card.rageDelta}, kantuk ${card.sleepinessDelta >= 0 ? '+' : ''}${card.sleepinessDelta}${isFatal ? '. Peringatan: kartu ini akan mengakhiri sesi' : isRisky ? '. Peringatan: status masuk zona kritis' : ''}`}
                 onClick={() => onPlayCard(card.id)}
                 layout
                 initial={{ opacity: 0, y: 14, scale: 0.96 }}
@@ -76,7 +91,7 @@ export function AlgorithmDeck({
                 whileHover={disabled ? undefined : { y: -3, scale: 1.01 }}
                 whileTap={disabled ? undefined : { scale: 0.98 }}
                 transition={{ duration: 0.18 }}
-                className={`group relative flex flex-col justify-between rounded-2xl border bg-slate-900/95 p-4 text-left shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400/60 disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`group relative flex min-h-44 flex-col justify-between rounded-2xl border bg-slate-900/95 p-4 text-left shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50 ${
                   willTriggerRabbitHole
                     ? 'border-fuchsia-500/70 ring-1 ring-fuchsia-500/30'
                     : meta.cardBorderClass
@@ -138,7 +153,17 @@ export function AlgorithmDeck({
                   </div>
 
                   <div className="flex items-center justify-between border-t border-slate-800/90 pt-2.5">
-                    {willTriggerRabbitHole ? (
+                    {isFatal ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-300">
+                        <AlertTriangle className="h-3.5 w-3.5" />
+                        Berakhir sesi!
+                      </span>
+                    ) : isRisky ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300">
+                        <AlertTriangle className="h-3.5 w-3.5" />
+                        Zona kritis
+                      </span>
+                    ) : willTriggerRabbitHole ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-fuchsia-300">
                         <Sparkles className="h-3.5 w-3.5" />
                         Echo Chamber 2x $ / 1.5x

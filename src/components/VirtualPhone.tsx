@@ -246,14 +246,14 @@ export function VirtualPhone({
             ? { duration: 0.42, repeat: Infinity, ease: 'linear' }
             : { duration: 0.2 }
         }
-        className={`relative w-full max-w-90 rounded-[2.6rem] border-[7px] bg-slate-900 p-2 shadow-2xl transition-colors ${
+        className={`relative w-full max-w-[min(22.5rem,100%)] rounded-[2.6rem] border-[7px] bg-slate-900 p-2 shadow-2xl transition-colors ${
           isAngryShake
             ? 'border-rose-500/90 shadow-rose-500/30'
             : 'border-slate-800 shadow-cyan-950/50'
         }`}
       >
         {/* Layar Ponsel Terang/Kasual */}
-        <div className="relative flex min-h-142.5 flex-col overflow-hidden rounded-4xl bg-linear-to-b from-slate-50 via-white to-slate-100 text-slate-900">
+        <div className="relative flex min-h-128 flex-col overflow-hidden rounded-4xl sm:min-h-142.5 bg-linear-to-b from-slate-50 via-white to-slate-100 text-slate-900">
           {/* Status Bar Ponsel */}
           <div className="flex items-center justify-between border-b border-slate-200/80 bg-white/90 px-5 py-2.5 text-xs font-semibold text-slate-700 backdrop-blur">
             <div className="flex items-center gap-1.5">
@@ -268,7 +268,7 @@ export function VirtualPhone({
               )}
             </div>
             {/* Notch */}
-            <div className="h-4 w-20 rounded-full bg-slate-900" />
+            <div className="hidden h-4 w-16 rounded-full bg-slate-900 min-[420px]:block sm:w-20" />
             <div className="flex items-center gap-1.5 text-slate-600">
               <Signal className="h-3.5 w-3.5" />
               <Wifi className="h-3.5 w-3.5" />
@@ -382,7 +382,7 @@ export function VirtualPhone({
                   <span className="mb-2 text-4xl">📲</span>
                   <p className="text-sm font-bold text-slate-700">Beranda Masih Kosong</p>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    Pilih salah satu kartu di panel kontrol kanan untuk menyuguhkan konten pertama ke pengguna.
+                    Pilih salah satu kartu di panel kontrol untuk menyuguhkan konten pertama ke pengguna.
                   </p>
                 </motion.div>
               )}

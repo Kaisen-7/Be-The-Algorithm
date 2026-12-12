@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,27 @@ export const metadata: Metadata = {
   title: "Jadilah Algoritma — Be The Algorithm",
   description:
     "Game simulasi sistem rekomendasi media sosial. Jaga pengguna tetap scrolling dari pukul 21.00 sampai pagi demi Ad Revenue!",
+  keywords: ["game", "algoritma", "media sosial", "simulasi", "rabbit hole"],
+  openGraph: {
+    title: "Jadilah Algoritma — Be The Algorithm",
+    description:
+      "Kamu adalah algoritmanya. Jaga satu pengguna tetap scrolling semalaman demi Ad Revenue — tanpa membuatnya bosan, emosi, atau ketiduran.",
+    type: "website",
+    locale: "id_ID",
+  },
+  twitter: {
+    card: "summary",
+    title: "Jadilah Algoritma — Be The Algorithm",
+    description:
+      "Game satire ekonomi perhatian: kendalikan feed, picu Rabbit Hole, cetak Ad Revenue.",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#020617",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -64,14 +64,17 @@ export function GameOverModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-slate-950/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center sm:p-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.92, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.22 }}
-            className="w-full max-w-lg rounded-3xl border border-slate-700/80 bg-slate-900 p-6 shadow-2xl shadow-cyan-950/50"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gameover-title"
+            className="max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-slate-700/80 bg-slate-900 p-5 shadow-2xl shadow-cyan-950/50 sm:p-6"
           >
             {/* Header Alasan Keluar */}
             <div className="flex items-start gap-4">
@@ -90,7 +93,7 @@ export function GameOverModal({
                     </span>
                   )}
                 </div>
-                <h2 className="mt-1.5 text-xl font-extrabold text-white">{info.title}</h2>
+                <h2 id="gameover-title" className="mt-1.5 text-lg font-extrabold text-white sm:text-xl">{info.title}</h2>
                 <p className="mt-1 text-sm leading-relaxed text-slate-400">{info.description}</p>
               </div>
             </div>
@@ -152,6 +155,7 @@ export function GameOverModal({
             {/* Tombol Retry */}
             <button
               type="button"
+              autoFocus
               onClick={onRetry}
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-emerald-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-[0.99]"
             >

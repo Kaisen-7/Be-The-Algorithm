@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import {
   Activity,
   Clock,
   Cpu,
   DollarSign,
+  Pause,
   Play,
   RotateCcw,
   Trophy,
@@ -29,8 +31,10 @@ export default function HomePage() {
     state,
     highScore,
     isNewHighScore,
+    isPaused,
     startGame,
     playCard,
+    togglePause,
     resetGame,
     toggleSound,
   } = useAlgorithmGame();
@@ -44,13 +48,16 @@ export default function HomePage() {
         return;
       }
 
-      if (state.status === 'playing') {
+      if (state.status === 'playing' && (event.key === 'p' || event.key === 'P' || event.key === 'Escape')) {
+        event.preventDefault();
+        togglePause();
+      } else if (state.status === 'playing' && !isPaused) {
         const keyIndex = Number(event.key) - 1;
         if (keyIndex >= 0 && keyIndex < state.hand.length) {
           event.preventDefault();
           playCard(state.hand[keyIndex].id);
         }
-      } else if (event.key === 'Enter' || event.key === ' ') {
+      } else if (state.status !== 'playing' && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         startGame();
       }
@@ -58,12 +65,13 @@ export default function HomePage() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [state.status, state.hand, playCard, startGame]);
+  }, [state.status, state.hand, isPaused, playCard, startGame, togglePause]);
 
   const isLateNight = state.timeMinutes >= LATE_NIGHT_TIME_MINUTES;
 
   return (
-    <main className="cyber-grid relative min-h-screen overflow-x-hidden bg-slate-950 text-slate-100">
+    <MotionConfig reducedMotion="user">
+    <main className="cyber-grid relative min-h-dvh overflow-x-hidden bg-slate-950 text-slate-100">
       {/* Dekorasi glow latar belakang */}
       <div
         aria-hidden="true"
@@ -73,9 +81,9 @@ export default function HomePage() {
         <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-3 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:gap-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
         {/* Header Dashboard Atas */}
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800/90 bg-slate-900/85 px-5 py-4 shadow-xl backdrop-blur">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-slate-900/85 px-4 py-3.5 shadow-xl backdrop-blur sm:gap-4 sm:px-5 sm:py-4">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 shadow-inner">
               <Cpu className="h-6 w-6" />
@@ -85,11 +93,11 @@ export default function HomePage() {
                 <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
                   Jadilah Algoritma
                 </h1>
-                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                <span className="hidden rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300 min-[420px]:inline">
                   Be The Algorithm
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="hidden text-xs text-slate-400 sm:block">
                 Jaga pengguna tetap scrolling dari pukul 21:00 sampai pagi demi Ad Revenue.
               </p>
             </div>
@@ -150,7 +158,7 @@ export default function HomePage() {
               onClick={toggleSound}
               aria-label={state.soundEnabled ? 'Matikan efek suara' : 'Nyalakan efek suara'}
               title={state.soundEnabled ? 'Suara Aktif' : 'Suara Nonaktif'}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-300"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80"
             >
               {state.soundEnabled ? (
                 <Volume2 className="h-4 w-4" />
@@ -159,13 +167,31 @@ export default function HomePage() {
               )}
             </button>
 
+            {/* Tombol Jeda / Lanjut */}
+            {state.status === 'playing' && (
+              <button
+                type="button"
+                onClick={togglePause}
+                aria-label={isPaused ? 'Lanjutkan permainan' : 'Jeda permainan'}
+                title={isPaused ? 'Lanjut (P)' : 'Jeda (P)'}
+                className={`inline-flex h-11 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 ${
+                  isPaused
+                    ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                    : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300'
+                }`}
+              >
+                {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                <span>{isPaused ? 'Lanjut' : 'Jeda'}</span>
+              </button>
+            )}
+
             {/* Tombol Start / Restart cepat */}
             {state.status === 'playing' && (
               <button
                 type="button"
                 onClick={resetGame}
                 title="Reset sesi ke menu awal"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 text-xs font-bold text-slate-300 transition hover:border-rose-500/50 hover:text-rose-300"
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 text-xs font-bold text-slate-300 transition hover:border-rose-500/50 hover:text-rose-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset</span>
@@ -174,10 +200,51 @@ export default function HomePage() {
           </div>
         </header>
 
-        {/* Split-Screen Utama: Kiri (User POV HP) | Kanan (Algorithm Control Panel) */}
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(340px,420px)_1fr]">
+        {/* HUD ringkas lengket: status kritis tetap terlihat saat memilih kartu di layar kecil */}
+        {state.status === 'playing' && (
+          <div className="sticky top-2 z-40 rounded-2xl border border-slate-700/80 bg-slate-900/95 px-3.5 py-2.5 shadow-xl backdrop-blur lg:hidden">
+            <div className="flex items-center justify-between gap-3 font-mono text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-slate-200">
+                <Clock className="h-3.5 w-3.5 text-cyan-400" />
+                {formatGameTime(state.timeMinutes)}
+              </span>
+              <span className="text-emerald-300">${state.revenue}</span>
+              <span className={isPaused ? 'text-amber-300' : 'text-slate-400'}>
+                {isPaused ? 'JEDA' : formatSurvivalDuration(state.timeMinutes)}
+              </span>
+            </div>
+            <div className="mt-2 grid grid-cols-3 gap-2" aria-hidden="true">
+              {[
+                { label: 'Dop', value: state.dopamine, danger: state.dopamine < 25, fill: 'bg-emerald-400' },
+                { label: 'Emosi', value: state.rage, danger: state.rage > 75, fill: 'bg-rose-400' },
+                { label: 'Kantuk', value: state.sleepiness, danger: state.sleepiness > 75, fill: 'bg-indigo-400' },
+              ].map((bar) => (
+                <div key={bar.label}>
+                  <div className="mb-1 flex items-center justify-between text-[10px] font-semibold text-slate-400">
+                    <span>{bar.label}</span>
+                    <span className={bar.danger ? 'font-bold text-rose-300' : ''}>
+                      {Math.round(bar.value)}
+                    </span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${bar.danger ? 'animate-pulse bg-rose-500' : bar.fill}`}
+                      style={{ width: `${Math.max(0, Math.min(100, bar.value))}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Split-Screen Utama: HP pengguna | Panel kontrol.
+            Di layar kecil panel kontrol tampil lebih dulu agar kartu langsung
+            bisa dimainkan tanpa menggulir melewati HP virtual. */}
+
+        <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(340px,420px)_1fr]">
           {/* Kolom Kiri: HP Virtual User */}
-          <section className="rounded-3xl border border-slate-800/80 bg-slate-900/50 p-5 shadow-xl backdrop-blur">
+          <section aria-label="Ponsel virtual pengguna" className="order-2 rounded-3xl border border-slate-800/80 bg-slate-900/50 p-3 shadow-xl backdrop-blur sm:p-5 lg:order-1">
             <VirtualPhone
               status={state.status}
               timeMinutes={state.timeMinutes}
@@ -192,7 +259,7 @@ export default function HomePage() {
           </section>
 
           {/* Kolom Kanan: Algorithm Control Panel */}
-          <section className="flex flex-col gap-4 rounded-3xl border border-slate-800/90 bg-slate-900/75 p-5 shadow-2xl backdrop-blur">
+          <section aria-label="Panel kontrol algoritma" className="order-1 flex flex-col gap-4 rounded-3xl border border-slate-800/90 bg-slate-900/75 p-3.5 shadow-2xl backdrop-blur sm:p-5 lg:order-2">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Activity className="h-4 w-4 text-cyan-400" />
@@ -203,26 +270,33 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    state.status === 'playing'
+                    state.status === 'playing' && !isPaused
                       ? 'animate-ping bg-emerald-400'
-                      : 'bg-slate-600'
+                      : state.status === 'playing'
+                        ? 'bg-amber-400'
+                        : 'bg-slate-600'
                   }`}
                 />
                 {state.status === 'playing'
-                  ? 'Engine Aktif • Streaming Feed'
+                  ? isPaused
+                    ? 'Engine Jeda'
+                    : 'Engine Aktif • Streaming Feed'
                   : state.status === 'gameover'
                     ? 'Sesi Terputus'
                     : 'Menunggu Aktivasi'}
               </span>
             </div>
 
-            {/* 3 Bar Status */}
-            <StatBars
-              dopamine={state.dopamine}
-              rage={state.rage}
-              sleepiness={state.sleepiness}
-              timeMinutes={state.timeMinutes}
-            />
+            {/* 3 Bar Status — di layar kecil digantikan HUD ringkas lengket
+                agar kartu rekomendasi lebih cepat terjangkau */}
+            <div className="hidden lg:block">
+              <StatBars
+                dopamine={state.dopamine}
+                rage={state.rage}
+                sleepiness={state.sleepiness}
+                timeMinutes={state.timeMinutes}
+              />
+            </div>
 
             {/* Indikator Kombo Rabbit Hole */}
             <RabbitHoleBadge
@@ -232,7 +306,7 @@ export default function HomePage() {
 
             {/* Area Dek Kartu atau Layar Briefing Awal */}
             {state.status === 'idle' ? (
-              <div className="flex flex-col justify-between gap-5 rounded-2xl border border-cyan-500/30 bg-linear-to-br from-slate-950 via-slate-900 to-cyan-950/30 p-6">
+              <div className="flex flex-col justify-between gap-5 rounded-2xl border border-cyan-500/30 bg-linear-to-br from-slate-950 via-slate-900 to-cyan-950/30 p-4 sm:p-6">
                 <div className="space-y-3">
                   <span className="inline-block rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
                     Briefing Shift Malam (21:00)
@@ -271,23 +345,59 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={startGame}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-emerald-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-[0.99]"
+                  className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-emerald-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 active:scale-[0.99]"
                 >
                   <Play className="h-4 w-4 fill-current" />
                   <span>Mulai Shift Algoritma (21:00)</span>
                 </button>
               </div>
             ) : (
-              <AlgorithmDeck
-                hand={state.hand}
-                disabled={state.status !== 'playing'}
-                streakCategory={state.streakCategory}
-                streakCount={state.streakCount}
-                onPlayCard={playCard}
-              />
+              <>
+                {isPaused && state.status === 'playing' && (
+                  <div
+                    role="status"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3"
+                  >
+                    <p className="text-sm font-semibold text-amber-200">
+                      Permainan dijeda — waktu dan status pengguna berhenti.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={togglePause}
+                      className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-amber-400 px-4 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      Lanjutkan
+                    </button>
+                  </div>
+                )}
+                <AlgorithmDeck
+                  hand={state.hand}
+                  disabled={state.status !== 'playing' || isPaused}
+                  streakCategory={state.streakCategory}
+                  streakCount={state.streakCount}
+                  dopamine={state.dopamine}
+                  rage={state.rage}
+                  sleepiness={state.sleepiness}
+                  onPlayCard={playCard}
+                />
+                <p className="text-[11px] leading-relaxed text-slate-500">
+                  Pil angka pada kartu menunjukkan perubahan status: hijau membantu, merah
+                  merugikan. Kartu berlabel{' '}
+                  <span className="font-bold text-amber-300">Zona kritis</span> mendorong status
+                  ke ambang bahaya, dan{' '}
+                  <span className="font-bold text-rose-300">Berakhir sesi!</span> langsung
+                  mengakhiri permainan.
+                </p>
+              </>
             )}
           </section>
         </div>
+
+        <footer className="pb-1 text-center text-[11px] text-slate-500">
+          Jadilah Algoritma — satire interaktif tentang ekonomi perhatian. Rekor tersimpan
+          lokal di peramban ini.
+        </footer>
       </div>
 
       {/* Modal Game Over */}
@@ -303,5 +413,6 @@ export default function HomePage() {
         onRetry={startGame}
       />
     </main>
+    </MotionConfig>
   );
 }
