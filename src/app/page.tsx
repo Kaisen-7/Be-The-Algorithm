@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
   Activity,
@@ -67,7 +67,18 @@ export default function HomePage() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [state.status, state.hand, isPaused, playCard, startGame, togglePause]);
 
+  const [hintDismissed, setHintDismissed] = useState(false);
   const isLateNight = state.timeMinutes >= LATE_NIGHT_TIME_MINUTES;
+  const criticalHint =
+    state.status === 'playing' && !isPaused
+      ? state.dopamine < 25
+        ? 'Dopamin kritis — pengguna hampir bosan! Push kartu Hiburan atau Absurd sekarang.'
+        : state.rage > 75
+          ? 'Emosi pengguna tinggi — hampir uninstall! Hindari Drama/Iklan, push Edukasi atau Hiburan ringan.'
+          : state.sleepiness > 75
+            ? 'Pengguna hampir tertidur! Push konten yang menurunkan kantuk (pil Kantuk hijau).'
+            : null
+      : null;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -370,6 +381,34 @@ export default function HomePage() {
                       Lanjutkan
                     </button>
                   </div>
+                )}
+                {!hintDismissed && state.status === 'playing' && state.cardsPlayed < 3 && (
+                  <div
+                    role="status"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5"
+                  >
+                    <p className="text-xs leading-relaxed text-cyan-100 sm:text-sm">
+                      <strong>Cara main:</strong> ketuk 1 kartu untuk mendorongnya ke feed
+                      pengguna. Jaga Dopamin jangan sampai 0, Emosi dan Kantuk jangan
+                      sampai 100 — bertahanlah sampai pagi!
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setHintDismissed(true)}
+                      aria-label="Tutup panduan"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-cyan-200 hover:bg-cyan-500/20"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
+                {criticalHint && (
+                  <p
+                    role="alert"
+                    className="animate-pulse rounded-2xl border border-rose-500/60 bg-rose-500/10 px-4 py-2.5 text-xs font-bold leading-relaxed text-rose-200 sm:text-sm"
+                  >
+                    ⚠️ {criticalHint}
+                  </p>
                 )}
                 <AlgorithmDeck
                   hand={state.hand}

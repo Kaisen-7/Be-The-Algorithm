@@ -36,7 +36,7 @@ function DeltaPill({
   const formatted = value > 0 ? `+${value}` : `${value}`;
 
   return (
-    <span className={`rounded-md border px-1.5 py-0.5 font-mono text-[11px] font-semibold ${colorClass}`}>
+    <span className={`rounded-md border px-1 py-0.5 font-mono text-[10px] sm:px-1.5 sm:text-[11px] font-semibold ${colorClass}`}>
       {label} {formatted}
     </span>
   );
@@ -61,7 +61,7 @@ export function AlgorithmDeck({
         <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">Shortcut: tombol [1]–[4] • [P] jeda</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
         <AnimatePresence mode="popLayout">
           {hand.map((card, index) => {
             const meta = CATEGORY_META[card.category];
@@ -91,7 +91,7 @@ export function AlgorithmDeck({
                 whileHover={disabled ? undefined : { y: -3, scale: 1.01 }}
                 whileTap={disabled ? undefined : { scale: 0.98 }}
                 transition={{ duration: 0.18 }}
-                className={`group relative flex min-h-44 flex-col justify-between rounded-2xl border bg-slate-900/95 p-4 text-left shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`group relative flex min-h-40 flex-col justify-between rounded-2xl border bg-slate-900/95 p-3 sm:min-h-44 sm:p-4 text-left shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50 ${
                   willTriggerRabbitHole
                     ? 'border-fuchsia-500/70 ring-1 ring-fuchsia-500/30'
                     : meta.cardBorderClass
@@ -130,14 +130,14 @@ export function AlgorithmDeck({
 
                   {/* Judul Konten */}
                   <div className="mb-3 flex items-start gap-2.5">
-                    <span className="text-2xl leading-none" role="img" aria-hidden="true">
+                    <span className="text-xl leading-none sm:text-2xl" role="img" aria-hidden="true">
                       {card.thumbnailEmoji ?? '🎬'}
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold leading-snug text-slate-100 group-hover:text-cyan-200">
+                      <h3 className="text-[13px] font-bold leading-snug sm:text-sm text-slate-100 group-hover:text-cyan-200">
                         {card.title}
                       </h3>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 hidden text-[11px] text-slate-500 sm:block">
                         {card.creatorHandle ?? '@kreator'}
                       </p>
                     </div>
@@ -166,10 +166,10 @@ export function AlgorithmDeck({
                     ) : willTriggerRabbitHole ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-fuchsia-300">
                         <Sparkles className="h-3.5 w-3.5" />
-                        Echo Chamber 2x $ / 1.5x
+                        Echo Chamber 2x
                       </span>
                     ) : (
-                      <span className="text-[11px] text-slate-500">Siap didorong ke feed</span>
+                      <><span className="hidden text-[11px] text-slate-500 sm:inline">Siap didorong ke feed</span><span className="text-[11px] font-semibold text-slate-400 sm:hidden">Aman</span></>
                     )}
 
                     <span className="inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 px-2.5 py-1 text-xs font-bold text-cyan-300 transition-colors group-hover:bg-cyan-400 group-hover:text-slate-950">
