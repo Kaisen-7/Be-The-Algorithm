@@ -94,14 +94,14 @@ export default function HomePage() {
 
       <div className="relative mx-auto flex max-w-7xl flex-col gap-4 px-3 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:gap-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
         {/* Header Dashboard Atas */}
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-slate-900/85 px-4 py-3.5 shadow-xl backdrop-blur sm:gap-4 sm:px-5 sm:py-4">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:gap-4 sm:px-5 sm:py-4">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 shadow-inner">
               <Cpu className="h-6 w-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                <h1 className="bg-linear-to-r from-white via-cyan-200 to-emerald-300 bg-clip-text text-lg font-extrabold tracking-tight text-transparent sm:text-2xl">
                   Jadilah Algoritma
                 </h1>
                 <span className="hidden rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-300 min-[420px]:inline">
@@ -255,7 +255,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(340px,420px)_1fr]">
           {/* Kolom Kiri: HP Virtual User */}
-          <section aria-label="Ponsel virtual pengguna" className="order-2 rounded-3xl border border-slate-800/80 bg-slate-900/50 p-3 shadow-xl backdrop-blur sm:p-5 lg:order-1">
+          <section aria-label="Ponsel virtual pengguna" className="order-2 rounded-[2rem] border border-white/[0.08] bg-white/[0.03] p-3 shadow-[0_18px_50px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:p-5 lg:order-1">
             <VirtualPhone
               status={state.status}
               timeMinutes={state.timeMinutes}
@@ -270,7 +270,7 @@ export default function HomePage() {
           </section>
 
           {/* Kolom Kanan: Algorithm Control Panel */}
-          <section aria-label="Panel kontrol algoritma" className="order-1 flex flex-col gap-4 rounded-3xl border border-slate-800/90 bg-slate-900/75 p-3.5 shadow-2xl backdrop-blur sm:p-5 lg:order-2">
+          <section aria-label="Panel kontrol algoritma" className="order-1 flex flex-col gap-4 rounded-[2rem] border border-white/[0.08] bg-white/[0.04] p-3.5 shadow-[0_18px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-5 lg:order-2">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Activity className="h-4 w-4 text-cyan-400" />
@@ -317,12 +317,12 @@ export default function HomePage() {
 
             {/* Area Dek Kartu atau Layar Briefing Awal */}
             {state.status === 'idle' ? (
-              <div className="flex flex-col justify-between gap-5 rounded-2xl border border-cyan-500/30 bg-linear-to-br from-slate-950 via-slate-900 to-cyan-950/30 p-4 sm:p-6">
+              <div className="flex flex-col justify-between gap-5 rounded-3xl border border-cyan-400/25 bg-linear-to-br from-cyan-500/[0.1] via-slate-900/80 to-fuchsia-500/[0.08] p-4 shadow-inner sm:p-6">
                 <div className="space-y-3">
                   <span className="inline-block rounded-full border border-cyan-400/40 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-300">
                     Briefing Shift Malam (21:00)
                   </span>
-                  <h2 className="text-xl font-extrabold text-white">
+                  <h2 className="text-xl font-extrabold leading-snug text-white sm:text-2xl">
                     Kendalikan Perhatian Pengguna, Cetak Ad Revenue Maksimal!
                   </h2>
                   <p className="text-sm leading-relaxed text-slate-300">
@@ -332,19 +332,19 @@ export default function HomePage() {
                   </p>
 
                   <div className="grid grid-cols-1 gap-2.5 pt-1 text-xs sm:grid-cols-3">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                    <div className="rounded-2xl border border-white/[0.08] bg-black/30 p-3.5 backdrop-blur">
                       <p className="font-bold text-emerald-300">Jaga Dopamin &gt; 0</p>
                       <p className="mt-1 text-slate-400">
                         Jika nol, user bosan dan langsung menutup aplikasi.
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                    <div className="rounded-2xl border border-white/[0.08] bg-black/30 p-3.5 backdrop-blur">
                       <p className="font-bold text-rose-300">Tahan Emosi &lt; 100</p>
                       <p className="mt-1 text-slate-400">
                         Drama dan iklan berlebih bikin user emosi &amp; uninstall.
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                    <div className="rounded-2xl border border-white/[0.08] bg-black/30 p-3.5 backdrop-blur">
                       <p className="font-bold text-fuchsia-300">Kombo Rabbit Hole</p>
                       <p className="mt-1 text-slate-400">
                         3 konten sejenis beruntun = 2x Revenue &amp; 1.5x efek status!
@@ -356,7 +356,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={startGame}
-                  className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-cyan-400 to-emerald-400 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 active:scale-[0.99]"
+                  className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-cyan-400 via-emerald-400 to-lime-300 px-6 py-4 text-base font-extrabold text-slate-950 shadow-[0_14px_40px_rgba(34,211,238,0.4)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 active:scale-[0.99]"
                 >
                   <Play className="h-4 w-4 fill-current" />
                   <span>Mulai Shift Algoritma (21:00)</span>

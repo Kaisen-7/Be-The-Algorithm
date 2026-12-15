@@ -7,6 +7,7 @@ export interface CategoryMeta {
   cardBorderClass: string;
   glowClass: string;
   phonePillClass: string;
+  cardBgClass: string;
 }
 
 export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
@@ -16,6 +17,7 @@ export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
     badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
     cardBorderClass: 'border-emerald-500/30 hover:border-emerald-400/70',
     glowClass: 'shadow-emerald-500/15',
+    cardBgClass: 'bg-linear-to-br from-emerald-500/[0.13] via-slate-900/95 to-slate-950',
     phonePillClass: 'bg-emerald-100 text-emerald-700',
   },
   drama: {
@@ -24,6 +26,7 @@ export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
     badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
     cardBorderClass: 'border-rose-500/30 hover:border-rose-400/70',
     glowClass: 'shadow-rose-500/15',
+    cardBgClass: 'bg-linear-to-br from-rose-500/[0.13] via-slate-900/95 to-slate-950',
     phonePillClass: 'bg-rose-100 text-rose-700',
   },
   edukasi: {
@@ -32,6 +35,7 @@ export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
     badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
     cardBorderClass: 'border-sky-500/30 hover:border-sky-400/70',
     glowClass: 'shadow-sky-500/15',
+    cardBgClass: 'bg-linear-to-br from-sky-500/[0.13] via-slate-900/95 to-slate-950',
     phonePillClass: 'bg-sky-100 text-sky-700',
   },
   iklan: {
@@ -40,6 +44,7 @@ export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
     badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
     cardBorderClass: 'border-amber-500/35 hover:border-amber-400/80',
     glowClass: 'shadow-amber-500/20',
+    cardBgClass: 'bg-linear-to-br from-amber-500/[0.15] via-slate-900/95 to-slate-950',
     phonePillClass: 'bg-amber-100 text-amber-800',
   },
   absurd: {
@@ -48,6 +53,7 @@ export const CATEGORY_META: Record<CardCategory, CategoryMeta> = {
     badgeClass: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40',
     cardBorderClass: 'border-fuchsia-500/30 hover:border-fuchsia-400/70',
     glowClass: 'shadow-fuchsia-500/15',
+    cardBgClass: 'bg-linear-to-br from-fuchsia-500/[0.13] via-slate-900/95 to-slate-950',
     phonePillClass: 'bg-fuchsia-100 text-fuchsia-700',
   },
 };

@@ -55,8 +55,8 @@ export function AlgorithmDeck({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-          Antrean Rekomendasi (4 Kartu Aktif)
+        <h2 className="text-sm font-extrabold text-slate-200">
+          Pilih 1 Kartu untuk Didorong ke Feed
         </h2>
         <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">Shortcut: tombol [1]–[4] • [P] jeda</span>
       </div>
@@ -91,7 +91,7 @@ export function AlgorithmDeck({
                 whileHover={disabled ? undefined : { y: -3, scale: 1.01 }}
                 whileTap={disabled ? undefined : { scale: 0.98 }}
                 transition={{ duration: 0.18 }}
-                className={`group relative flex min-h-40 flex-col justify-between rounded-2xl border bg-slate-900/95 p-3 sm:min-h-44 sm:p-4 text-left shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`group relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl border p-3 shadow-xl sm:min-h-48 sm:p-4 ${meta.cardBgClass} text-left shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-50 ${
                   willTriggerRabbitHole
                     ? 'border-fuchsia-500/70 ring-1 ring-fuchsia-500/30'
                     : meta.cardBorderClass
@@ -130,7 +130,7 @@ export function AlgorithmDeck({
 
                   {/* Judul Konten */}
                   <div className="mb-3 flex items-start gap-2.5">
-                    <span className="text-xl leading-none sm:text-2xl" role="img" aria-hidden="true">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-xl leading-none shadow-inner sm:h-12 sm:w-12 sm:text-2xl" role="img" aria-hidden="true">
                       {card.thumbnailEmoji ?? '🎬'}
                     </span>
                     <div>
@@ -172,7 +172,7 @@ export function AlgorithmDeck({
                       <><span className="hidden text-[11px] text-slate-500 sm:inline">Siap didorong ke feed</span><span className="text-[11px] font-semibold text-slate-400 sm:hidden">Aman</span></>
                     )}
 
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 px-2.5 py-1 text-xs font-bold text-cyan-300 transition-colors group-hover:bg-cyan-400 group-hover:text-slate-950">
+                    <span className="inline-flex min-h-9 items-center gap-1 rounded-full bg-linear-to-r from-cyan-400 to-emerald-400 px-3.5 py-1 text-xs font-extrabold text-slate-950 shadow-[0_6px_18px_rgba(34,211,238,0.35)] transition group-hover:brightness-110">
                       Push
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>

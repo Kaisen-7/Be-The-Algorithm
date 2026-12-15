@@ -71,7 +71,7 @@ export function StatBars({ dopamine, rage, sleepiness, timeMinutes }: StatBarsPr
   ];
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg">
+    <div className="rounded-3xl border border-white/[0.08] bg-black/25 p-4 shadow-inner backdrop-blur">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
           Telemetri Psikologis Pengguna
