@@ -129,7 +129,7 @@ export function drawReplacementCard(
 }
 
 export function createInitialGameState(
-  soundEnabled = true,
+  soundEnabled = false,
   status: GameState['status'] = 'idle',
   deck: ContentCard[] = CONTENT_CARDS,
   rng: () => number = Math.random,
@@ -233,7 +233,8 @@ type GameAction =
   | { type: 'RESET' }
   | { type: 'TICK' }
   | { type: 'PLAY_CARD'; cardId: string }
-  | { type: 'TOGGLE_SOUND' };
+  | { type: 'TOGGLE_SOUND' }
+  | { type: 'SET_SOUND'; enabled: boolean };
 
 function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
@@ -247,6 +248,8 @@ function gameReducer(state: GameState, action: GameAction): GameState {
       return applyPlayCard(state, action.cardId);
     case 'TOGGLE_SOUND':
       return { ...state, soundEnabled: !state.soundEnabled };
+    case 'SET_SOUND':
+      return { ...state, soundEnabled: action.enabled };
     default:
       return state;
   }
@@ -273,7 +276,7 @@ export function useAlgorithmGame() {
   const [state, dispatch] = useReducer(
     gameReducer,
     undefined,
-    () => createInitialGameState(true, 'idle'),
+    () => createInitialGameState(false, 'idle'),
   );
   const [highScore, setHighScore] = useState<HighScoreRecord>(INITIAL_HIGH_SCORE);
   const [isNewHighScore, setIsNewHighScore] = useState(false);
@@ -288,6 +291,14 @@ export function useAlgorithmGame() {
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
       setHighScore(readStoredHighScore());
+      // Suara mati secara bawaan; nyalakan hanya bila pengguna pernah mengaktifkannya
+      try {
+        if (window.localStorage.getItem('bta-sound-enabled') === '1') {
+          dispatch({ type: 'SET_SOUND', enabled: true });
+        }
+      } catch {
+        // abaikan
+      }
     });
     return () => window.cancelAnimationFrame(frameId);
   }, []);
@@ -423,8 +434,14 @@ export function useAlgorithmGame() {
   }, []);
 
   const toggleSound = useCallback(() => {
-    dispatch({ type: 'TOGGLE_SOUND' });
-  }, []);
+    const next = !state.soundEnabled;
+    dispatch({ type: 'SET_SOUND', enabled: next });
+    try {
+      window.localStorage.setItem('bta-sound-enabled', next ? '1' : '0');
+    } catch {
+      // abaikan
+    }
+  }, [state.soundEnabled]);
 
   return {
     state,

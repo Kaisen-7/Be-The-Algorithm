@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { motion, MotionConfig } from 'framer-motion';
 import {
   Activity,
   Clock,
@@ -144,9 +144,15 @@ export default function HomePage() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">
                   Ad Revenue
                 </p>
-                <p className="mt-0.5 font-mono text-base font-extrabold text-emerald-300">
+                <motion.p
+                  key={state.revenue}
+                  initial={{ scale: 1.18 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="mt-0.5 origin-left font-mono text-base font-extrabold text-emerald-300"
+                >
                   ${state.revenue}
-                </p>
+                </motion.p>
               </div>
             </div>
 
@@ -174,7 +180,7 @@ export default function HomePage() {
               {state.soundEnabled ? (
                 <Volume2 className="h-4 w-4" />
               ) : (
-                <VolumeX className="h-4 w-4 text-slate-500" />
+                <VolumeX className="h-4 w-4 text-slate-400" />
               )}
             </button>
 
@@ -420,7 +426,7 @@ export default function HomePage() {
                   sleepiness={state.sleepiness}
                   onPlayCard={playCard}
                 />
-                <p className="text-[11px] leading-relaxed text-slate-500">
+                <p className="text-[11px] leading-relaxed text-slate-400">
                   Pil angka pada kartu menunjukkan perubahan status: hijau membantu, merah
                   merugikan. Kartu berlabel{' '}
                   <span className="font-bold text-amber-300">Zona kritis</span> mendorong status
@@ -433,7 +439,7 @@ export default function HomePage() {
           </section>
         </div>
 
-        <footer className="pb-1 text-center text-[11px] text-slate-500">
+        <footer className="pb-1 text-center text-[11px] text-slate-400">
           Jadilah Algoritma — satire interaktif tentang ekonomi perhatian. Rekor tersimpan
           lokal di peramban ini.
         </footer>

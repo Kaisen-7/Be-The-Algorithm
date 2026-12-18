@@ -58,7 +58,7 @@ export function AlgorithmDeck({
         <h2 className="text-sm font-extrabold text-slate-200">
           Pilih 1 Kartu untuk Didorong ke Feed
         </h2>
-        <span className="hidden font-mono text-[11px] text-slate-500 sm:inline">Shortcut: tombol [1]–[4] • [P] jeda</span>
+        <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">Shortcut: tombol [1]–[4] • [P] jeda</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
@@ -117,7 +117,7 @@ export function AlgorithmDeck({
                           ? willTriggerRabbitHole
                             ? 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/50'
                             : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
-                          : 'bg-slate-800 text-slate-500'
+                          : 'bg-slate-800 text-slate-400'
                       }`}
                     >
                       <DollarSign className="h-3 w-3" />
@@ -137,7 +137,7 @@ export function AlgorithmDeck({
                       <h3 className="text-[13px] font-bold leading-snug sm:text-sm text-slate-100 group-hover:text-cyan-200">
                         {card.title}
                       </h3>
-                      <p className="mt-0.5 hidden text-[11px] text-slate-500 sm:block">
+                      <p className="mt-0.5 hidden text-[11px] text-slate-400 sm:block">
                         {card.creatorHandle ?? '@kreator'}
                       </p>
                     </div>
@@ -169,7 +169,7 @@ export function AlgorithmDeck({
                         Echo Chamber 2x
                       </span>
                     ) : (
-                      <><span className="hidden text-[11px] text-slate-500 sm:inline">Siap didorong ke feed</span><span className="text-[11px] font-semibold text-slate-400 sm:hidden">Aman</span></>
+                      <><span className="hidden text-[11px] text-slate-400 sm:inline">Siap didorong ke feed</span><span className="text-[11px] font-semibold text-slate-400 sm:hidden">Aman</span></>
                     )}
 
                     <span className="inline-flex min-h-9 items-center gap-1 rounded-full bg-linear-to-r from-cyan-400 to-emerald-400 px-3.5 py-1 text-xs font-extrabold text-slate-950 shadow-[0_6px_18px_rgba(34,211,238,0.35)] transition group-hover:brightness-110">
